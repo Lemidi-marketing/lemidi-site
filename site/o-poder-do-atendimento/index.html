@@ -208,7 +208,7 @@ html:not(.vsl-lock) .vsl-tap.hid{display:none}
 @keyframes vpPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
 @media (prefers-reduced-motion:reduce){.vsl.yt-first .vp{animation:none}}
 /* YouTube: o vídeo fica atrás de uma camada nossa; só o primeiro toque vai direto nele */
-.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;transform:scale(1.035);transform-origin:center}
 .vsl.yt-first iframe{pointer-events:auto}
 .vsl.yt-first .vsl-big{pointer-events:none;background:radial-gradient(80% 90% at 70% 20%,#16467A,#0B1626 70%)}
 .vsl-mask{display:none;position:absolute;inset:0;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,33% 26%,67% 26%,67% 74%,33% 74%,33% 26%)}
@@ -460,9 +460,9 @@ function youtube(id){ var yp=null,st=-1,tm=0,muted=false;
   function tick(){ if(!yp||st!==1)return; var ct=yp.getCurrentTime(),df=ct-last;
     if(df>=0&&df<1.5*rate){ last=ct; prog(); } else if(df<=-1.5||df>=1.5*rate){ yp.seekTo(last,true); } }
   window.onYouTubeIframeAPIReady=function(){ yp=new YT.Player('vslYt',{videoId:id,host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',
-    playerVars:{controls:0,disablekb:1,rel:0,playsinline:1,fs:0,iv_load_policy:3,modestbranding:1,start:Math.floor(last)},
+    playerVars:{cc_load_policy:0,controls:0,disablekb:1,rel:0,playsinline:1,fs:0,iv_load_policy:3,modestbranding:1,start:Math.floor(last)},
     events:{ onStateChange:function(e){ st=e.data;
-        if(st===1){ box.classList.remove('yt-first','end'); onPlay(); clearInterval(tm); tm=setInterval(tick,250); }
+        if(st===1){ try{yp.unloadModule('captions');yp.unloadModule('cc');}catch(x){} box.classList.remove('yt-first','end'); onPlay(); clearInterval(tm); tm=setInterval(tick,250); }
         else if(st===2){ clearInterval(tm); onPause(); }
         else if(st===0){ clearInterval(tm); onEnded(); } },
       onPlaybackRateChange:function(){ try{ if(yp.getPlaybackRate()!==rate)yp.setPlaybackRate(rate); }catch(e){} } }}); };
