@@ -205,7 +205,9 @@ html:not(.vsl-lock) .vsl-tap.hid{display:none}
 /* YouTube: o vídeo fica atrás de uma camada nossa; só o primeiro toque vai direto nele */
 .vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .vsl.yt-first iframe{pointer-events:auto}
-.vsl.yt-first .vsl-big{pointer-events:none;background:transparent}
+.vsl.yt-first .vsl-big{pointer-events:none;background:radial-gradient(80% 90% at 70% 20%,#16467A,#0B1626 70%)}
+.vsl-mask{display:none;position:absolute;inset:0;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,33% 26%,67% 26%,67% 74%,33% 74%,33% 26%)}
+.vsl.yt-first .vsl-mask{display:block}
 .vsl.yt:not(.play):not(.yt-first) .vsl-big{background:#0B1626}
 /* delay: enquanto o vídeo não chega no ponto da oferta, só a primeira seção aparece */
 html.vsl-lock main>section:not(.hero),html.vsl-lock footer,html.vsl-lock #bar,html.vsl-lock #hd .btn,html.vsl-lock .wpp,html.vsl-lock #vslCta{display:none!important}
@@ -407,7 +409,7 @@ function html5(){ var ready=false;
 /* ---------- vídeo no YouTube ---------- */
 function youtube(id){ var yp=null,st=-1,tm=0,muted=false;
   v.style.display='none'; box.classList.add('yt','yt-first');
-  var d=document.createElement('div'); d.id='vslYt'; box.insertBefore(d,big);
+  var d=document.createElement('div'); d.id='vslYt'; box.insertBefore(d,big); var mk=document.createElement('div'); mk.className='vsl-mask'; box.insertBefore(mk,big);
   function tick(){ if(!yp||st!==1)return; var ct=yp.getCurrentTime(),df=ct-last;
     if(df>=0&&df<1.5){ last=ct; prog(); } else if(Math.abs(df)>=1.5){ yp.seekTo(last,true); } }
   window.onYouTubeIframeAPIReady=function(){ yp=new YT.Player('vslYt',{videoId:id,host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',
