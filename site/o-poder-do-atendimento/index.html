@@ -173,20 +173,71 @@ else if(h.indexOf('crm.lemidi.com.br')>-1){gtag('event','sign_up',{method:'teste
 if(p.indexOf("/imobiliario/")!==0)oaiq("init",{pixelId:"CBxuAnyhbWVNQACnPaX9xJ",debug:dbg});/* Odontologia */
 if(p.indexOf("/odontologia/")!==0)oaiq("init",{pixelId:"Wsi3cFtfs5nkLdFj56R7VL",debug:dbg});/* Imobiliário */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a)return;try{oaiq("measure","lead_created",{type:"customer_action"});}catch(x){}},true);})();</script>
+<style id="vsl-css">
+.hero.vslh{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vh,32px);max-width:1000px;margin:0 auto;text-align:center}
+.hero.vslh h1{font-size:clamp(26px,3.7vw,46px);line-height:1.12;text-wrap:balance}
+.vsl{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(80% 90% at 70% 20%,#16467A,#0B1626 70%);box-shadow:0 30px 80px rgba(13,47,90,.18);border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none}
+.vsl video::-webkit-media-controls{display:none!important}
+.vsl-big{position:absolute;inset:0;border:0;background:rgba(5,11,22,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:opacity .3s}
+.vsl-big:hover .vp{transform:scale(1.06)}
+.vsl.play .vsl-big{opacity:0;pointer-events:none}
+.vsl-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(5,11,22,.7));opacity:0;transition:opacity .3s;pointer-events:none}
+.vsl.on .vsl-ui{opacity:1;pointer-events:auto}
+.vsl.on.play.idle .vsl-ui{opacity:0;pointer-events:none}
+.vsl.on.play.idle{cursor:none}
+.vsl-ui button{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.vsl-ui button:hover{background:rgba(255,255,255,.16)}
+.vsl-ui svg{width:24px;height:24px;fill:currentColor}
+.vsl .i-play,.vsl.play .i-pause{display:block}.vsl .i-pause,.vsl.play .i-play{display:none}
+.vsl .i-off,.vsl.muted .i-on{display:none}.vsl.muted .i-off{display:block}
+.vsl.fs{position:fixed;inset:0;z-index:300;border-radius:0;border:0;aspect-ratio:auto;background:#000}
+.vsl:fullscreen{border-radius:0;border:0;background:#000}
+.vsl-tap{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.vsl-tap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);animation:vslP 1.6s ease-in-out infinite}
+@keyframes vslP{50%{opacity:.25;transform:scale(.7)}}
+.vsl-tap.hid{visibility:hidden}
+html:not(.vsl-lock) .vsl-tap.hid{display:none}
+@media (min-width:860px){.vsl{max-width:max(560px,calc((100vh - 400px)*1.7778))}}
+.vsl-cta{width:auto!important;min-width:min(100%,340px);height:64px;font-size:18px;border-radius:32px;box-shadow:0 14px 34px rgba(2,136,209,.3)}
+.vsl-cta.pop{animation:vslIn .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes vslIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+/* delay: enquanto o vídeo não chega no ponto da oferta, só a primeira seção aparece */
+html.vsl-lock main>section:not(.hero),html.vsl-lock footer,html.vsl-lock #bar,html.vsl-lock #hd .btn,html.vsl-lock .wpp,html.vsl-lock #vslCta{display:none!important}
+html.vsl-lock .hero.vslh{min-height:calc(100vh - 110px);justify-content:center;padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){.vsl-tap::before,.vsl-cta.pop{animation:none}}
+</style>
+<script id="vsl-cfg">
+/* ===== CONFIGURAÇÃO DA VSL (só mexer aqui) ===== */
+window.VSL = {
+  src: "/assets/video/vsl-teste.mp4",        /* endereço do vídeo (.mp4 ou .m3u8) */
+  poster: "",            /* imagem de capa (opcional) */
+  delayOn: false,        /* true = esconde o resto da página até o ponto da oferta */
+  delayS: 27*60 + 23     /* ponto da oferta: 27min23s de vídeo assistido */
+};
+(function(){var c=window.VSL,m=/[?&]delay=(\d+)/.exec(location.search);
+if(m){c.delayOn=true;c.delayS=+m[1];c.teste=true;}
+var ok=false;try{ok=!c.teste&&localStorage.getItem('vsl_ok')==='1';}catch(e){}
+c.locked=c.delayOn&&!ok;if(c.locked)document.documentElement.classList.add('vsl-lock');})();
+</script>
 </head>
 <body>
 <header id="hd"><a href="/" aria-label="Lemidi, ir para a home"><img src="/assets/img/235431519d1110.png" alt="Lemidi"></a><div class="r"><img class="clogo-hd" src="/assets/img/curso-logo-preto.webp" alt="O Poder do Atendimento" width="900" height="240"><a class="btn sm" href="https://pay.hotmart.com/L97174776P" target="_blank" rel="noopener">Garantir acesso</a></div></header>
 <main id="topo">
-<section class="hero">
-<div class="c">
-<img class="clogo" src="/assets/img/curso-logo-preto.webp" alt="O Poder do Atendimento" width="900" height="240">
-<p class="mono l">Curso para clínicas e empresas · por Leonardo Silveira</p>
-<h1>Seu lead respondeu. <br><em>E agora?</em></h1>
-<p class="lead">O método que a Lemidi usa há quase uma década para transformar mensagens no WhatsApp, no Direct e no Messenger em agendamentos, comparecimentos e vendas.</p>
-<div class="cta"><a class="btn" href="https://pay.hotmart.com/L97174776P" target="_blank" rel="noopener">Quero me inscrever</a><a class="btn gh" href="#modulos">Ver o conteúdo</a></div>
-<p class="price-l"><b>R$ 597 à vista</b> ou 12x de R$ 61,74 · garantia de 7 dias</p>
+<section class="hero vslh">
+<h1>Transforme os leads que chegam no seu WhatsApp em clientes, <em>sem precisar investir ainda mais em anúncios.</em></h1>
+<div class="vsl" id="vsl">
+<video id="vslV" playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1"></video>
+<button type="button" class="vsl-big" id="vslBig" aria-label="Assistir ao vídeo"><span class="vp"><i></i></span></button>
+<div class="vsl-ui" id="vslUi">
+<button type="button" id="vslPP" aria-label="Pausar"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+<button type="button" id="vslMu" aria-label="Desligar o som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="i-on" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<span style="flex:1"></span>
+<button type="button" id="vslFs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
-<a class="vid" data-rv href="https://player.scaleup.com.br/embed/04ac893fb963950247ff78a0fc4e9b74ffa6aec1" target="_blank" rel="noopener" aria-label="Assistir à apresentação do curso"><span class="vp"><i></i></span><span class="vt"><b>Assista à apresentação</b><small>Conheça o curso em vídeo</small></span></a>
+</div>
+<p class="vsl-tap" id="vslTap">Toque para assistir</p>
+<a class="btn vsl-cta" id="vslCta" href="#oferta">Garantir acesso</a>
 </section>
 
 <section aria-label="A diferença está na resposta">
@@ -243,8 +294,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </div>
 <div class="pc">
 <p class="mono">O Poder do Atendimento</p>
-<p class="big"><small>R$</small>597</p>
-<p class="alt">à vista, ou 12x de R$ 61,74 no cartão</p>
+<p class="big"><small>12x R$</small>49</p>
+<p class="alt">no cartão de crédito</p>
 <a class="btn" href="https://pay.hotmart.com/L97174776P" target="_blank" rel="noopener">Garantir meu acesso</a>
 <div class="pays"><span>Cartão</span><span>Pix</span><span>Boleto</span><span>Pagamento pela Hotmart</span></div>
 <div class="gar"><i>7</i><p><b>Garantia de 7 dias.</b> Se não for o que você esperava, devolvemos 100% do valor, sem burocracia.</p></div>
@@ -264,7 +315,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </section>
 </main>
 <footer><a href="/" aria-label="Lemidi, ir para a home" style="display:inline-flex"><img src="/assets/img/235431519d1110.png" alt="Lemidi"></a><address class="mono" style="font-style:normal">Rua Mossoró, 332, sala 03 · Londrina, PR</address><a class="mono" href="/">Conhecer a Lemidi</a><a class="mono" href="https://www.instagram.com/lemidimkt/" target="_blank" rel="noopener">Instagram</a><a class="mono" href="https://wa.me/5543988696070?text=Ol%C3%A1%2C%20preciso%20de%20suporte%20sobre%20O%20Poder%20do%20Atendimento." target="_blank" rel="noopener">Suporte pelo WhatsApp</a><p class="legal mono">LEMIDI INTELIGÊNCIA DIGITAL LTDA · CNPJ 22.135.748/0001-34 · <a href="/politica-de-privacidade/">Política de privacidade</a></p></footer>
-<div class="bar" id="bar"><div><b>R$ 597</b><span>ou 12x de R$ 61,74</span></div><a class="btn sm" href="https://pay.hotmart.com/L97174776P" target="_blank" rel="noopener">Garantir acesso</a></div>
+<div class="bar" id="bar"><div><b>12x de R$ 49</b><span>no cartão de crédito</span></div><a class="btn sm" href="https://pay.hotmart.com/L97174776P" target="_blank" rel="noopener">Garantir acesso</a></div>
 <script>
 (function(){
 'use strict';
@@ -305,5 +356,58 @@ if ('IntersectionObserver' in window){ var io2 = new IntersectionObserver(functi
 @media print{.wpp{display:none}}
 </style>
 <a class="wpp" href="https://wa.me/554384458007?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20conhecer%20a%20Lemidi." target="_blank" rel="noopener" aria-label="Falar com a Lemidi no WhatsApp"><span>Fale com a gente no WhatsApp</span><b><img src="/assets/img/whatsapp-cb46b2ee70.png" alt="" width="64" height="64"></b></a>
+<script id="vsl-js">(function(){
+var C=window.VSL,box=document.getElementById('vsl'),v=document.getElementById('vslV');if(!C||!box||!v)return;
+var big=document.getElementById('vslBig'),tap=document.getElementById('vslTap'),cta=document.getElementById('vslCta');
+var last=0,started=false,ready=false,idleT=0,marks={},KEY=C.teste?'vsl_t_teste':'vsl_t';
+function ga(n,p){try{gtag('event',n,p||{});}catch(e){}}
+try{if(!C.teste)last=parseFloat(localStorage.getItem(KEY))||0;}catch(e){}
+if(C.poster)v.poster=C.poster;
+/* carrega o vídeo (mp4 direto, ou HLS .m3u8) */
+function load(cb){ if(ready){cb();return;} ready=true;
+  if(/\.m3u8(\?|$)/.test(C.src)&&!v.canPlayType('application/vnd.apple.mpegurl')){
+    var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+    s.onload=function(){var h=new Hls({startPosition:last>1?last:-1});h.loadSource(C.src);h.attachMedia(v);cb();};document.head.appendChild(s);
+  } else { v.src=C.src; cb(); } }
+v.addEventListener('loadedmetadata',function(){ if(last>1&&last<v.duration-2){try{v.currentTime=last;}catch(e){}} else last=0; });
+/* ---- linha do tempo travada: não avança nem volta ---- */
+v.addEventListener('timeupdate',function(){ if(v.seeking)return; var d=v.currentTime-last;
+  if(d>=0&&d<1.5){ last=v.currentTime; prog(); } else if(Math.abs(d)>=1.5){ try{v.currentTime=last;}catch(e){} } });
+v.addEventListener('seeking',function(){ if(Math.abs(v.currentTime-last)>0.6){ try{v.currentTime=last;}catch(e){} } });
+v.addEventListener('ratechange',function(){ if(v.playbackRate!==1)v.playbackRate=1; });
+v.addEventListener('contextmenu',function(e){e.preventDefault();});
+box.addEventListener('contextmenu',function(e){e.preventDefault();});
+if('mediaSession' in navigator){['seekbackward','seekforward','seekto','previoustrack','nexttrack'].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,function(){});}catch(e){}});}
+document.addEventListener('keydown',function(e){ if(!started)return; var k=e.key;
+  if((k===' '||k==='k')&&(document.activeElement===document.body||box.contains(document.activeElement))){e.preventDefault();toggle();}
+  if(box.contains(document.activeElement)&&/^(Arrow|Home|End|PageUp|PageDown|[0-9]$|j$|l$)/.test(k))e.preventDefault(); });
+/* ---- progresso, delay e eventos ---- */
+var saveT=0;
+function prog(){ var n=Date.now(); if(n-saveT>4000){saveT=n;try{localStorage.setItem(KEY,String(Math.floor(last)));}catch(e){}}
+  if(v.duration){[25,50,75].forEach(function(p){ if(!marks[p]&&last/v.duration>=p/100){marks[p]=1;ga('video_progress',{video_title:'VSL O Poder do Atendimento',video_percent:p});} });}
+  if(C.locked&&last>=C.delayS)unlock(); }
+function unlock(){ C.locked=false; document.documentElement.classList.remove('vsl-lock'); cta.classList.add('pop');
+  try{if(!C.teste)localStorage.setItem('vsl_ok','1');}catch(e){} ga('vsl_oferta_liberada'); window.dispatchEvent(new Event('scroll')); }
+/* ---- controles ---- */
+function play(){ load(function(){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }); }
+function toggle(){ if(v.paused||v.ended){ if(v.ended){last=0;try{v.currentTime=0;}catch(e){}} play(); } else v.pause(); }
+function idle(){ box.classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(function(){box.classList.add('idle');},2600); }
+v.addEventListener('play',function(){ box.classList.add('play','on'); tap.classList.add('hid'); idle();
+  if(!started){started=true;ga('video_start',{video_title:'VSL O Poder do Atendimento'});} });
+v.addEventListener('pause',function(){ box.classList.remove('play'); if(!v.ended){tap.textContent='Toque para continuar assistindo';tap.classList.remove('hid');} });
+v.addEventListener('ended',function(){ box.classList.remove('play'); tap.textContent='Toque para assistir de novo'; tap.classList.remove('hid'); try{localStorage.setItem(KEY,'0');}catch(e){} if(C.locked)unlock(); });
+box.addEventListener('click',function(e){ if(e.target.closest('.vsl-ui'))return; toggle(); });
+box.addEventListener('mousemove',idle); box.addEventListener('touchstart',idle,{passive:true});
+document.getElementById('vslPP').addEventListener('click',toggle);
+document.getElementById('vslMu').addEventListener('click',function(){ v.muted=!v.muted; box.classList.toggle('muted',v.muted); });
+document.getElementById('vslFs').addEventListener('click',function(){
+  var el=document.fullscreenElement||document.webkitFullscreenElement;
+  if(el){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  var rq=box.requestFullscreen||box.webkitRequestFullscreen;
+  if(rq){try{var r=rq.call(box);if(r&&r.catch)r.catch(function(){box.classList.toggle('fs');});}catch(e){box.classList.toggle('fs');}}
+  else box.classList.toggle('fs'); /* iPhone: tela cheia pela própria página, sem a barra do sistema */ });
+window.addEventListener('pagehide',function(){try{if(started&&!v.ended)localStorage.setItem(KEY,String(Math.floor(last)));}catch(e){}});
+cta.addEventListener('click',function(){ga('vsl_cta_click');});
+})();</script>
 </body>
 </html>
