@@ -202,6 +202,11 @@ html:not(.vsl-lock) .vsl-tap.hid{display:none}
 .vsl-cta{width:auto!important;min-width:min(100%,340px);height:64px;font-size:18px;border-radius:32px;box-shadow:0 14px 34px rgba(2,136,209,.3)}
 .vsl-cta.pop{animation:vslIn .7s cubic-bezier(.22,1,.36,1) both}
 @keyframes vslIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.vsl-ui .sp{width:auto;min-width:46px;padding:0 10px;border-radius:21px;font:600 14px Inter,system-ui,sans-serif}
+.vsl.capa.yt-first .vsl-big{background-size:cover!important;background-position:center!important}
+.vsl.yt-first .vp{position:relative;animation:vpPulse 1.8s ease-out infinite}
+@keyframes vpPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.vsl.yt-first .vp{animation:none}}
 /* YouTube: o vídeo fica atrás de uma camada nossa; só o primeiro toque vai direto nele */
 .vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .vsl.yt-first iframe{pointer-events:auto}
@@ -280,6 +285,7 @@ c.locked=c.delayOn&&!ok;if(c.locked)document.documentElement.classList.add('vsl-
 <div class="vsl-ui" id="vslUi">
 <button type="button" id="vslPP" aria-label="Pausar"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
 <button type="button" id="vslMu" aria-label="Desligar o som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="i-on" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" id="vslSp" class="sp" aria-label="Velocidade do vídeo">1x</button>
 <span style="flex:1"></span>
 <button type="button" id="vslFs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
@@ -335,7 +341,6 @@ c.locked=c.delayOn&&!ok;if(c.locked)document.documentElement.classList.add('vsl-
 
 <section id="oferta" aria-label="Inscrição">
 <div class="of2" data-rv>
-<img class="clogo-of" src="/assets/img/curso-logo-branco.webp" alt="O Poder do Atendimento" width="900" height="240">
 <h2>Comece hoje e aplique <em>no próximo lead que chegar.</em></h2>
 <ul class="of2-l"><li>Acesso imediato aos 10 módulos</li><li>Assista quando quiser, no celular ou no computador</li><li>Checklists e ferramentas para aplicar na hora</li><li>Suporte pelo WhatsApp para tirar dúvidas</li></ul>
 <div class="of2-p">
@@ -345,8 +350,7 @@ c.locked=c.delayOn&&!ok;if(c.locked)document.documentElement.classList.add('vsl-
 </div>
 <a class="of2-btn" href="https://pay.hotmart.com/L97174776P" target="_blank" rel="noopener">Garantir meu acesso<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <p class="of2-seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra segura pela Hotmart · Cartão, Pix ou boleto</p>
-<div class="of2-g"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></i><div><b>Garantia de 7 dias</b><span>Se não for o que você esperava, devolvemos 100% do valor, sem burocracia.</span></div></div>
-<div class="of2-q"><div class="av"><img src="/assets/img/fa6703f5169011.webp" alt="" loading="lazy"><img src="/assets/img/d4ac88c7d6b231.webp" alt="" loading="lazy"><img src="/assets/img/5f6aa0de93e343.webp" alt="" loading="lazy"><img src="/assets/img/b18b782c85fb04.webp" alt="" loading="lazy"></div><p>Dentistas, consultores e empresários já aplicam o método. <a href="#depoimentos">Ver depoimentos</a></p></div>
+<div class="of2-g"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></i><div><b>Garantia de 7 dias</b><span>Não gostou? Devolvemos 100% do valor.</span></div></div>
 </div>
 </section>
 
@@ -406,7 +410,7 @@ if ('IntersectionObserver' in window){ var io2 = new IntersectionObserver(functi
 <script id="vsl-js">(function(){
 var C=window.VSL,box=document.getElementById('vsl'),v=document.getElementById('vslV');if(!C||!box||!v)return;
 var big=document.getElementById('vslBig'),tap=document.getElementById('vslTap'),cta=document.getElementById('vslCta');
-var last=0,started=false,idleT=0,marks={},KEY=C.teste?'vsl_t_teste':'vsl_t',P=null;
+var last=0,started=false,idleT=0,marks={},KEY=C.teste?'vsl_t_teste':'vsl_t',P=null,RATES=[1,1.5,2],rate=1;
 function ga(n,p){try{gtag('event',n,p||{});}catch(e){}}
 function sv(k,x){try{localStorage.setItem(k,x);}catch(e){}}
 try{if(!C.teste)last=parseFloat(localStorage.getItem(KEY))||0;}catch(e){}
@@ -436,33 +440,36 @@ function html5(){ var ready=false;
     } else { v.src=C.src; cb(); } }
   v.addEventListener('loadedmetadata',function(){ if(last>1&&last<v.duration-2){try{v.currentTime=last;}catch(e){}} else last=0; });
   v.addEventListener('timeupdate',function(){ if(v.seeking)return; var d=v.currentTime-last;
-    if(d>=0&&d<1.5){ last=v.currentTime; prog(); } else if(Math.abs(d)>=1.5){ try{v.currentTime=last;}catch(e){} } });
+    if(d>=0&&d<1.5*rate){ last=v.currentTime; prog(); } else if(d<0?d<=-1.5:true){ try{v.currentTime=last;}catch(e){} } });
   v.addEventListener('seeking',function(){ if(Math.abs(v.currentTime-last)>0.6){ try{v.currentTime=last;}catch(e){} } });
-  v.addEventListener('ratechange',function(){ if(v.playbackRate!==1)v.playbackRate=1; });
+  v.addEventListener('ratechange',function(){ if(v.playbackRate!==rate)v.playbackRate=rate; });
   v.addEventListener('contextmenu',function(e){e.preventDefault();});
   if('mediaSession' in navigator){['seekbackward','seekforward','seekto','previoustrack','nexttrack'].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,function(){});}catch(e){}});}
   v.addEventListener('play',onPlay); v.addEventListener('pause',function(){ if(!v.ended)onPause(); }); v.addEventListener('ended',onEnded);
   return { play:function(){ load(function(){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }); }, pause:function(){v.pause();},
     paused:function(){return v.paused;}, ended:function(){return v.ended;}, seek:function(x){try{v.currentTime=x;}catch(e){}},
-    dur:function(){return v.duration||0;}, mute:function(){v.muted=!v.muted;return v.muted;} }; }
+    dur:function(){return v.duration||0;}, speed:function(r){v.playbackRate=r;}, mute:function(){v.muted=!v.muted;return v.muted;} }; }
 
 /* ---------- vídeo no YouTube ---------- */
 function youtube(id){ var yp=null,st=-1,tm=0,muted=false;
   v.style.display='none'; box.classList.add('yt','yt-first');
+  (function(){ function set(u){ big.style.backgroundImage='linear-gradient(rgba(5,11,22,.25),rgba(5,11,22,.55)),url('+u+')'; box.classList.add('capa'); }
+    if(C.poster){set(C.poster);return;} var im=new Image(); im.onload=function(){ if(im.naturalWidth>320)set(im.src); else set('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'); };
+    im.onerror=function(){ set('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'); }; im.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg'; })();
   var d=document.createElement('div'); d.id='vslYt'; box.insertBefore(d,big); var mk=document.createElement('div'); mk.className='vsl-mask'; box.insertBefore(mk,big);
   function tick(){ if(!yp||st!==1)return; var ct=yp.getCurrentTime(),df=ct-last;
-    if(df>=0&&df<1.5){ last=ct; prog(); } else if(Math.abs(df)>=1.5){ yp.seekTo(last,true); } }
+    if(df>=0&&df<1.5*rate){ last=ct; prog(); } else if(df<=-1.5||df>=1.5*rate){ yp.seekTo(last,true); } }
   window.onYouTubeIframeAPIReady=function(){ yp=new YT.Player('vslYt',{videoId:id,host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',
     playerVars:{controls:0,disablekb:1,rel:0,playsinline:1,fs:0,iv_load_policy:3,modestbranding:1,start:Math.floor(last)},
     events:{ onStateChange:function(e){ st=e.data;
         if(st===1){ box.classList.remove('yt-first','end'); onPlay(); clearInterval(tm); tm=setInterval(tick,250); }
         else if(st===2){ clearInterval(tm); onPause(); }
         else if(st===0){ clearInterval(tm); onEnded(); } },
-      onPlaybackRateChange:function(){ try{ if(yp.getPlaybackRate()!==1)yp.setPlaybackRate(1); }catch(e){} } }}); };
+      onPlaybackRateChange:function(){ try{ if(yp.getPlaybackRate()!==rate)yp.setPlaybackRate(rate); }catch(e){} } }}); };
   var s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
   return { play:function(){ if(yp&&yp.playVideo)yp.playVideo(); }, pause:function(){ if(yp)yp.pauseVideo(); },
     paused:function(){return st!==1&&st!==3;}, ended:function(){return st===0;}, seek:function(x){ if(yp)yp.seekTo(x,true); },
-    dur:function(){ return yp&&yp.getDuration?yp.getDuration():0; }, mute:function(){ muted=!muted; if(yp){ if(muted)yp.mute(); else yp.unMute(); } return muted; } }; }
+    dur:function(){ return yp&&yp.getDuration?yp.getDuration():0; }, speed:function(r){ if(yp&&yp.setPlaybackRate)yp.setPlaybackRate(r); }, mute:function(){ muted=!muted; if(yp){ if(muted)yp.mute(); else yp.unMute(); } return muted; } }; }
 
 P = ytm ? youtube(ytm[1]) : html5();
 
@@ -474,6 +481,7 @@ document.addEventListener('keydown',function(e){ if(!started)return; var k=e.key
 box.addEventListener('click',function(e){ if(e.target.closest('.vsl-ui'))return; toggle(); });
 box.addEventListener('mousemove',idle); box.addEventListener('touchstart',idle,{passive:true});
 document.getElementById('vslPP').addEventListener('click',toggle);
+document.getElementById('vslSp').addEventListener('click',function(){ rate=RATES[(RATES.indexOf(rate)+1)%RATES.length]; P.speed(rate); this.textContent=String(rate).replace('.',',')+'x'; ga('vsl_velocidade',{velocidade:rate}); });
 document.getElementById('vslMu').addEventListener('click',function(){ box.classList.toggle('muted',P.mute()); });
 document.getElementById('vslFs').addEventListener('click',function(){
   var el=document.fullscreenElement||document.webkitFullscreenElement;
