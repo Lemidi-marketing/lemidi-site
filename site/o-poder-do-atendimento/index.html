@@ -202,6 +202,11 @@ html:not(.vsl-lock) .vsl-tap.hid{display:none}
 .vsl-cta{width:auto!important;min-width:min(100%,340px);height:64px;font-size:18px;border-radius:32px;box-shadow:0 14px 34px rgba(2,136,209,.3)}
 .vsl-cta.pop{animation:vslIn .7s cubic-bezier(.22,1,.36,1) both}
 @keyframes vslIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+/* YouTube: o vídeo fica atrás de uma camada nossa; só o primeiro toque vai direto nele */
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.vsl.yt-first iframe{pointer-events:auto}
+.vsl.yt-first .vsl-big{pointer-events:none;background:transparent}
+.vsl.yt:not(.play):not(.yt-first) .vsl-big{background:#0B1626}
 /* delay: enquanto o vídeo não chega no ponto da oferta, só a primeira seção aparece */
 html.vsl-lock main>section:not(.hero),html.vsl-lock footer,html.vsl-lock #bar,html.vsl-lock #hd .btn,html.vsl-lock .wpp,html.vsl-lock #vslCta{display:none!important}
 html.vsl-lock .hero.vslh{min-height:calc(100vh - 110px);justify-content:center;padding-bottom:40px}
@@ -210,7 +215,7 @@ html.vsl-lock .hero.vslh{min-height:calc(100vh - 110px);justify-content:center;p
 <script id="vsl-cfg">
 /* ===== CONFIGURAÇÃO DA VSL (só mexer aqui) ===== */
 window.VSL = {
-  src: "/assets/video/vsl-teste.mp4",        /* endereço do vídeo (.mp4 ou .m3u8) */
+  src: "https://www.youtube.com/watch?v=2KpOEBPxNvU",        /* link do YouTube, ou endereço de um .mp4 / .m3u8 */
   poster: "",            /* imagem de capa (opcional) */
   delayOn: false,        /* true = esconde o resto da página até o ponto da oferta */
   delayS: 27*60 + 23     /* ponto da oferta: 27min23s de vídeo assistido */
@@ -359,54 +364,82 @@ if ('IntersectionObserver' in window){ var io2 = new IntersectionObserver(functi
 <script id="vsl-js">(function(){
 var C=window.VSL,box=document.getElementById('vsl'),v=document.getElementById('vslV');if(!C||!box||!v)return;
 var big=document.getElementById('vslBig'),tap=document.getElementById('vslTap'),cta=document.getElementById('vslCta');
-var last=0,started=false,ready=false,idleT=0,marks={},KEY=C.teste?'vsl_t_teste':'vsl_t';
+var last=0,started=false,idleT=0,marks={},KEY=C.teste?'vsl_t_teste':'vsl_t',P=null;
 function ga(n,p){try{gtag('event',n,p||{});}catch(e){}}
+function sv(k,x){try{localStorage.setItem(k,x);}catch(e){}}
 try{if(!C.teste)last=parseFloat(localStorage.getItem(KEY))||0;}catch(e){}
-if(C.poster)v.poster=C.poster;
-/* carrega o vídeo (mp4 direto, ou HLS .m3u8) */
-function load(cb){ if(ready){cb();return;} ready=true;
-  if(/\.m3u8(\?|$)/.test(C.src)&&!v.canPlayType('application/vnd.apple.mpegurl')){
-    var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
-    s.onload=function(){var h=new Hls({startPosition:last>1?last:-1});h.loadSource(C.src);h.attachMedia(v);cb();};document.head.appendChild(s);
-  } else { v.src=C.src; cb(); } }
-v.addEventListener('loadedmetadata',function(){ if(last>1&&last<v.duration-2){try{v.currentTime=last;}catch(e){}} else last=0; });
-/* ---- linha do tempo travada: não avança nem volta ---- */
-v.addEventListener('timeupdate',function(){ if(v.seeking)return; var d=v.currentTime-last;
-  if(d>=0&&d<1.5){ last=v.currentTime; prog(); } else if(Math.abs(d)>=1.5){ try{v.currentTime=last;}catch(e){} } });
-v.addEventListener('seeking',function(){ if(Math.abs(v.currentTime-last)>0.6){ try{v.currentTime=last;}catch(e){} } });
-v.addEventListener('ratechange',function(){ if(v.playbackRate!==1)v.playbackRate=1; });
-v.addEventListener('contextmenu',function(e){e.preventDefault();});
+var ytm=/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/.exec(C.src)||/^([\w-]{11})$/.exec(C.src);
+
+/* ---------- comum: progresso, delay, eventos ---------- */
+var saveT=0;
+function prog(){ var n=Date.now(); if(n-saveT>4000){saveT=n;sv(KEY,String(Math.floor(last)));}
+  var d=P.dur(); if(d){[25,50,75].forEach(function(p){ if(!marks[p]&&last/d>=p/100){marks[p]=1;ga('video_progress',{video_title:'VSL O Poder do Atendimento',video_percent:p});} });}
+  if(C.locked&&last>=C.delayS)unlock(); }
+function unlock(){ C.locked=false; document.documentElement.classList.remove('vsl-lock'); cta.classList.add('pop');
+  if(!C.teste)sv('vsl_ok','1'); ga('vsl_oferta_liberada'); window.dispatchEvent(new Event('scroll')); }
+function idle(){ box.classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(function(){box.classList.add('idle');},2600); }
+function onPlay(){ box.classList.add('play','on'); tap.classList.add('hid'); idle();
+  if(!started){started=true;ga('video_start',{video_title:'VSL O Poder do Atendimento'});} }
+function onPause(){ box.classList.remove('play'); tap.textContent='Toque para continuar assistindo'; tap.classList.remove('hid'); }
+function onEnded(){ box.classList.remove('play'); box.classList.add('end'); tap.textContent='Toque para assistir de novo'; tap.classList.remove('hid'); sv(KEY,'0'); if(C.locked)unlock(); }
+function toggle(){ if(!P)return; if(P.ended()){ box.classList.remove('end'); last=0; P.seek(0); P.play(); } else if(P.paused()) P.play(); else P.pause(); }
+
+/* ---------- vídeo em arquivo (.mp4 ou .m3u8) ---------- */
+function html5(){ var ready=false;
+  if(C.poster)v.poster=C.poster;
+  function load(cb){ if(ready){cb();return;} ready=true;
+    if(/\.m3u8(\?|$)/.test(C.src)&&!v.canPlayType('application/vnd.apple.mpegurl')){
+      var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+      s.onload=function(){var h=new Hls({startPosition:last>1?last:-1});h.loadSource(C.src);h.attachMedia(v);cb();};document.head.appendChild(s);
+    } else { v.src=C.src; cb(); } }
+  v.addEventListener('loadedmetadata',function(){ if(last>1&&last<v.duration-2){try{v.currentTime=last;}catch(e){}} else last=0; });
+  v.addEventListener('timeupdate',function(){ if(v.seeking)return; var d=v.currentTime-last;
+    if(d>=0&&d<1.5){ last=v.currentTime; prog(); } else if(Math.abs(d)>=1.5){ try{v.currentTime=last;}catch(e){} } });
+  v.addEventListener('seeking',function(){ if(Math.abs(v.currentTime-last)>0.6){ try{v.currentTime=last;}catch(e){} } });
+  v.addEventListener('ratechange',function(){ if(v.playbackRate!==1)v.playbackRate=1; });
+  v.addEventListener('contextmenu',function(e){e.preventDefault();});
+  if('mediaSession' in navigator){['seekbackward','seekforward','seekto','previoustrack','nexttrack'].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,function(){});}catch(e){}});}
+  v.addEventListener('play',onPlay); v.addEventListener('pause',function(){ if(!v.ended)onPause(); }); v.addEventListener('ended',onEnded);
+  return { play:function(){ load(function(){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }); }, pause:function(){v.pause();},
+    paused:function(){return v.paused;}, ended:function(){return v.ended;}, seek:function(x){try{v.currentTime=x;}catch(e){}},
+    dur:function(){return v.duration||0;}, mute:function(){v.muted=!v.muted;return v.muted;} }; }
+
+/* ---------- vídeo no YouTube ---------- */
+function youtube(id){ var yp=null,st=-1,tm=0,muted=false;
+  v.style.display='none'; box.classList.add('yt','yt-first');
+  var d=document.createElement('div'); d.id='vslYt'; box.insertBefore(d,big);
+  function tick(){ if(!yp||st!==1)return; var ct=yp.getCurrentTime(),df=ct-last;
+    if(df>=0&&df<1.5){ last=ct; prog(); } else if(Math.abs(df)>=1.5){ yp.seekTo(last,true); } }
+  window.onYouTubeIframeAPIReady=function(){ yp=new YT.Player('vslYt',{videoId:id,host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',
+    playerVars:{controls:0,disablekb:1,rel:0,playsinline:1,fs:0,iv_load_policy:3,modestbranding:1,start:Math.floor(last)},
+    events:{ onStateChange:function(e){ st=e.data;
+        if(st===1){ box.classList.remove('yt-first','end'); onPlay(); clearInterval(tm); tm=setInterval(tick,250); }
+        else if(st===2){ clearInterval(tm); onPause(); }
+        else if(st===0){ clearInterval(tm); onEnded(); } },
+      onPlaybackRateChange:function(){ try{ if(yp.getPlaybackRate()!==1)yp.setPlaybackRate(1); }catch(e){} } }}); };
+  var s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  return { play:function(){ if(yp&&yp.playVideo)yp.playVideo(); }, pause:function(){ if(yp)yp.pauseVideo(); },
+    paused:function(){return st!==1&&st!==3;}, ended:function(){return st===0;}, seek:function(x){ if(yp)yp.seekTo(x,true); },
+    dur:function(){ return yp&&yp.getDuration?yp.getDuration():0; }, mute:function(){ muted=!muted; if(yp){ if(muted)yp.mute(); else yp.unMute(); } return muted; } }; }
+
+P = ytm ? youtube(ytm[1]) : html5();
+
+/* ---------- controles ---------- */
 box.addEventListener('contextmenu',function(e){e.preventDefault();});
-if('mediaSession' in navigator){['seekbackward','seekforward','seekto','previoustrack','nexttrack'].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,function(){});}catch(e){}});}
 document.addEventListener('keydown',function(e){ if(!started)return; var k=e.key;
   if((k===' '||k==='k')&&(document.activeElement===document.body||box.contains(document.activeElement))){e.preventDefault();toggle();}
   if(box.contains(document.activeElement)&&/^(Arrow|Home|End|PageUp|PageDown|[0-9]$|j$|l$)/.test(k))e.preventDefault(); });
-/* ---- progresso, delay e eventos ---- */
-var saveT=0;
-function prog(){ var n=Date.now(); if(n-saveT>4000){saveT=n;try{localStorage.setItem(KEY,String(Math.floor(last)));}catch(e){}}
-  if(v.duration){[25,50,75].forEach(function(p){ if(!marks[p]&&last/v.duration>=p/100){marks[p]=1;ga('video_progress',{video_title:'VSL O Poder do Atendimento',video_percent:p});} });}
-  if(C.locked&&last>=C.delayS)unlock(); }
-function unlock(){ C.locked=false; document.documentElement.classList.remove('vsl-lock'); cta.classList.add('pop');
-  try{if(!C.teste)localStorage.setItem('vsl_ok','1');}catch(e){} ga('vsl_oferta_liberada'); window.dispatchEvent(new Event('scroll')); }
-/* ---- controles ---- */
-function play(){ load(function(){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); }); }
-function toggle(){ if(v.paused||v.ended){ if(v.ended){last=0;try{v.currentTime=0;}catch(e){}} play(); } else v.pause(); }
-function idle(){ box.classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(function(){box.classList.add('idle');},2600); }
-v.addEventListener('play',function(){ box.classList.add('play','on'); tap.classList.add('hid'); idle();
-  if(!started){started=true;ga('video_start',{video_title:'VSL O Poder do Atendimento'});} });
-v.addEventListener('pause',function(){ box.classList.remove('play'); if(!v.ended){tap.textContent='Toque para continuar assistindo';tap.classList.remove('hid');} });
-v.addEventListener('ended',function(){ box.classList.remove('play'); tap.textContent='Toque para assistir de novo'; tap.classList.remove('hid'); try{localStorage.setItem(KEY,'0');}catch(e){} if(C.locked)unlock(); });
 box.addEventListener('click',function(e){ if(e.target.closest('.vsl-ui'))return; toggle(); });
 box.addEventListener('mousemove',idle); box.addEventListener('touchstart',idle,{passive:true});
 document.getElementById('vslPP').addEventListener('click',toggle);
-document.getElementById('vslMu').addEventListener('click',function(){ v.muted=!v.muted; box.classList.toggle('muted',v.muted); });
+document.getElementById('vslMu').addEventListener('click',function(){ box.classList.toggle('muted',P.mute()); });
 document.getElementById('vslFs').addEventListener('click',function(){
   var el=document.fullscreenElement||document.webkitFullscreenElement;
   if(el){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
   var rq=box.requestFullscreen||box.webkitRequestFullscreen;
   if(rq){try{var r=rq.call(box);if(r&&r.catch)r.catch(function(){box.classList.toggle('fs');});}catch(e){box.classList.toggle('fs');}}
-  else box.classList.toggle('fs'); /* iPhone: tela cheia pela própria página, sem a barra do sistema */ });
-window.addEventListener('pagehide',function(){try{if(started&&!v.ended)localStorage.setItem(KEY,String(Math.floor(last)));}catch(e){}});
+  else box.classList.toggle('fs'); });
+window.addEventListener('pagehide',function(){ if(started&&!P.ended())sv(KEY,String(Math.floor(last))); });
 cta.addEventListener('click',function(){ga('vsl_cta_click');});
 })();</script>
 </body>
