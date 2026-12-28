@@ -140,6 +140,24 @@ footer .legal{flex-basis:100%;font-size:11px;letter-spacing:.08em;color:var(--mu
 .tzn{font-size:13px;color:#B9CBE0;text-align:center}
 @media (max-width:640px){.tzc{padding:12px}.tzc b{font-size:18px}.tzc small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.tzb{animation:none}}
+.mt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mt3 div{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.mt3 i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--light)}
+.mt3 b{font-family:Sora,sans-serif;font-size:16px}.mt3 small{font-size:12px;color:#C9D8EA;line-height:1.35}
+.gn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gn li{font-size:14px;color:#DCE8F5;padding-left:26px;position:relative;line-height:1.45}
+.gn li b{color:#fff;margin-right:6px}
+.gn li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%230D2F5A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px}
+.tzp b{color:#fff}
+.urg{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(17px,2.6vw,20px);line-height:1.3;text-align:center;color:#fff}
+.urg b{color:#FF8A80;white-space:nowrap}
+.tzb img{width:26px;height:26px;flex:0 0 26px}
+a.tzb{text-decoration:none}
+.stk{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0B1626;color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 16px;box-shadow:0 -10px 30px rgba(0,0,0,.25);font-size:15px}
+.stk b{color:#FF8A80;font-family:Sora,sans-serif}
+.stk .btn{height:46px;padding:0 22px;white-space:nowrap}
+body.cta-on{padding-bottom:76px}body.cta-on .wpp{display:none}
+@media (max-width:640px){.mt3{grid-template-columns:1fr}.stk span{display:none}.stk .btn{width:100%}}
 .quote{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(18px,2.6vw,22px);line-height:1.35;letter-spacing:-.01em;border-left:4px solid var(--blue);padding-left:16px}
 .lock{border:1px dashed var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;background:#FAFCFE}
 .lock ul,.gan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -245,26 +263,22 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <h2>Se nada mudar</h2>
 <div class="kp"><div class="k"><small>Já deixou de faturar</small><b id="k0"></b><small id="k0l"></small></div><div class="k bad"><small>Em 1 ano, mais</small><b id="k1"></b><small>nos próximos 12 meses</small></div><div class="k hl"><small>Em 3 anos, mais</small><b id="k3"></b><small>nos próximos 36 meses</small></div></div>
 <p class="quote">Esse dinheiro não fica parado na mesa: vai para o concorrente. É o custo de não ter um método para o funil inteiro.</p>
+<div class="tz" id="cPlano" hidden>
+<p class="mono">A saída</p>
+<h2 id="cT"></h2>
+<p class="tzp">A Lemidi tem <b>11 anos de mercado</b> e um método para o funil inteiro da clínica, do anúncio ao tratamento fechado. Numa conversa pelo WhatsApp, o time comercial mostra onde esse dinheiro está escapando e como o Plano de Crescimento fecha essas perdas.</p>
+<div class="mt3"><div><i>01</i><b>Lucrar</b><small>Encontrar e fechar as perdas.</small></div><div><i>02</i><b>Consolidar</b><small>Transformar o resultado em rotina.</small></div><div><i>03</i><b>Expandir</b><small>Decidir o próximo passo com números.</small></div></div>
+<ul class="gn"><li><b>Dinheiro</b>Mais faturamento com as cadeiras que você já tem.</li><li><b>Status</b>Sua clínica vira a referência da cidade.</li><li><b>Liberdade</b>A clínica vende sem depender de você na cadeira de avaliação.</li><li><b>Tempo</b>Em 15 minutos por semana, você sabe onde a clínica perde dinheiro.</li><li><b>Segurança</b>Você sabe, com números, quanto a clínica vai faturar no mês seguinte.</li></ul>
+<p class="urg" id="cDia"></p>
+<a class="btn tzb" data-wa target="_blank" rel="noopener" href="https://wa.me/554384458007?text=Ol%C3%A1%2C%20fiz%20a%20Calculadora%20da%20Cadeira%20Vazia%20e%20quero%20conhecer%20o%20Plano%20de%20Crescimento."><img src="/assets/img/whatsapp-cb46b2ee70.png" alt="" width="26" height="26">Conhecer o Plano de Crescimento</a>
+<p class="tzn">Você fala direto com o time comercial da Lemidi, pelo WhatsApp.</p>
+</div>
+<div class="lock" id="cCurso" hidden><b>Um primeiro passo: curso O Poder do Atendimento</b><span style="font-size:15px;color:#22344C">Um método para transformar em pacientes os leads que já chegam no seu WhatsApp.</span><div><a class="btn" href="/o-poder-do-atendimento/">Conhecer o curso</a></div></div>
 <p class="note">Estimativa com base nos números informados.</p>
-<div class="nav" style="justify-content:flex-start"><a class="btn" id="bRec" href="#prox">Ver como recuperar esse dinheiro</a></div>
-
-<div id="prox" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:20px">
-<div class="gift" id="cIdeal" hidden><p class="mono">Próximo passo</p><h2>A sua clínica tem perfil para o Plano de Crescimento.</h2><p>Numa conversa, mostramos onde esse dinheiro está escapando e o que fazer para recuperá-lo com as cadeiras que você já tem.</p><div class="row"><a class="btn wh" data-wa target="_blank" rel="noopener" href="https://wa.me/554384458007?text=Ol%C3%A1%2C%20fiz%20a%20Calculadora%20da%20Cadeira%20Vazia%20e%20quero%20conhecer%20o%20Plano%20de%20Crescimento.">Conhecer o Plano de Crescimento</a></div></div>
-<div id="cGanha" hidden style="display:flex;flex-direction:column;gap:14px"><h2>O que a clínica ganha</h2><ul class="gan"><li><b>Dinheiro</b><span>Mais faturamento com as cadeiras que você já tem.</span></li><li><b>Status</b><span>Sua clínica vira a referência da cidade.</span></li><li><b>Liberdade</b><span>A clínica vende sem depender de você na cadeira de avaliação.</span></li><li><b>Tempo</b><span>Em 15 minutos por semana, você sabe onde a clínica perde dinheiro.</span></li><li><b>Segurança</b><span>Você sabe, com números, quanto a clínica vai faturar no mês seguinte.</span></li></ul>
-<p class="mono">O método</p><div class="met"><div><i>01</i><b>Lucrar</b><small>Encontrar e fechar as perdas.</small></div><div><i>02</i><b>Consolidar</b><small>Transformar o resultado em rotina.</small></div><div><i>03</i><b>Expandir</b><small>Decidir o próximo passo com números.</small></div></div></div>
-<div id="cCont" hidden style="display:flex;flex-direction:column;gap:14px"><h2 id="cContT">Para começar a fechar essas perdas</h2><div class="cont">
-<a href="https://www.youtube.com/watch?v=7Ge7Pm7zw7A" target="_blank" rel="noopener"><small>Café Conteúdo · Episódio 01</small><b>Como essa clínica odontológica triplicou o faturamento</b></a>
-<a href="/blog/funil-de-vendas-clinica-odontologica-onde-perde/"><small>Blog</small><b>Funil de vendas clínica odontológica: onde perde</b></a>
-<a href="/blog/taxa-de-comparecimento-clinica-odontologica-como-subir/"><small>Blog</small><b>Taxa de comparecimento clínica odontológica: como subir</b></a>
-<a href="/blog/como-fechar-orcamento-odontologico-com-follow-up/"><small>Blog</small><b>Como fechar orçamento odontológico com follow-up</b></a>
-</div>
-<div class="nav" id="cWaB" hidden style="justify-content:flex-start"><a class="btn gh" data-wa target="_blank" rel="noopener" href="https://wa.me/554384458007?text=Ol%C3%A1%2C%20fiz%20a%20Calculadora%20da%20Cadeira%20Vazia%20e%20quero%20conhecer%20o%20Plano%20de%20Crescimento.">Conhecer o Plano de Crescimento</a></div>
-<div class="lock" id="cCurso" hidden><b>Sugestão: curso O Poder do Atendimento</b><span style="font-size:15px;color:#22344C">Um método para transformar em pacientes os leads que já chegam no seu WhatsApp.</span><div><a class="btn gh" href="/o-poder-do-atendimento/">Conhecer o curso</a></div></div>
-</div>
-</div>
 <div class="nav"><button class="back" type="button" id="redo">Refazer o cálculo</button></div>
 </section>
 </div></div>
+<div class="stk" id="stk" hidden><span><b id="stkV"></b> por mês indo para o concorrente</span><a class="btn" data-wa target="_blank" rel="noopener" href="https://wa.me/554384458007?text=Ol%C3%A1%2C%20fiz%20a%20Calculadora%20da%20Cadeira%20Vazia%20e%20quero%20conhecer%20o%20Plano%20de%20Crescimento.">Conhecer o Plano de Crescimento</a></div>
 <footer><p class="mono">Lemidi · Rua Mossoró, 332, sala 03 · Londrina, PR</p><p class="mono"><a href="https://www.instagram.com/lemidimkt/" target="_blank" rel="noopener" style="color:inherit">Instagram</a></p><p class="legal mono">LEMIDI INTELIGÊNCIA DIGITAL LTDA · CNPJ 22.135.748/0001-34 · <a href="/politica-de-privacidade/">Política de privacidade</a></p></footer>
 <script id="calc-js">
 (function(){
@@ -286,7 +300,8 @@ function grupo(id, cb){ [].forEach.call($(id).children, function(b){ b.addEventL
 grupo('meses', function(v){ meses = +v; });
 [['q1','cadeiras','fQ1'],['q2','implante','fQ2'],['q3','atendimento','fQ3'],['q4','papel','fQ4']].forEach(function(q){ grupo(q[0], function(v, txt){ ans[q[1]] = v; ans[q[1] + '_txt'] = txt; mark(q[2], true); }); });
 [].forEach.call($('sc').children, function(b){ b.addEventListener('click', function(){ var a = num($('atual').value); if (!a){ mark('fAt', false); $('atual').focus(); return; } $('cap').value = brl(Math.round(a * parseFloat(b.dataset.m))); mark('fCap', true); $('w3').hidden = true; }); });
-function show(i){ steps.forEach(function(s, k){ s.hidden = k !== i; }); [].forEach.call(prog, function(p, k){ p.classList.toggle('on', k <= i); }); window.scrollTo({top: 0, behavior: 'smooth'}); }
+var cta = false;
+function show(i){ var on = i === 3 && cta; $('stk').hidden = !on; document.body.classList.toggle('cta-on', on); steps.forEach(function(s, k){ s.hidden = k !== i; }); [].forEach.call(prog, function(p, k){ p.classList.toggle('on', k <= i); }); window.scrollTo({top: 0, behavior: 'smooth'}); }
 
 /* ---- cálculo ---- */
 function calcular(){
@@ -315,9 +330,11 @@ function completo(){
   $('rDia').textContent = brl(R.perda_dia); $('rTr').textContent = '≈ ' + R.tratamentos.toLocaleString('pt-BR');
   $('sMeta').hidden = !(R.abaixo_meta > 0); $('rMeta').textContent = brl(Math.max(R.abaixo_meta, 0));
   $('k0').textContent = brl(R.perda_periodo); $('k0l').textContent = 'nos últimos ' + R.meses + ' meses'; $('k1').textContent = brl(R.prox12); $('k3').textContent = brl(R.prox36);
-  var c = k.c;
-  $('cIdeal').hidden = c !== 'ideal'; $('cGanha').hidden = c === 'fora'; $('cCont').hidden = c === 'ideal'; $('cWaB').hidden = c !== 'intermediario'; $('cCurso').hidden = c !== 'fora';
-  if (!CAPTURA){ var w = $('cWaB').querySelector('a'); w.classList.remove('gh'); $('cCont').insertBefore($('cWaB'), $('cCont').firstChild); $('cContT').hidden = c !== 'fora'; }
+  var c = k.c, plano = c !== 'fora';
+  $('cPlano').hidden = !plano; $('cCurso').hidden = plano;
+  $('cT').textContent = c === 'ideal' ? 'A sua clínica tem perfil para o Plano de Crescimento.' : 'Recupere esse dinheiro com as cadeiras que você já tem.';
+  $('cDia').innerHTML = 'Cada dia sem mudar custa <b>' + brl(R.perda_dia) + '</b> à clínica.';
+  $('stkV').textContent = brl(R.perda_mes); cta = plano;
   barra('r'); show(3);
 }
 $('calc').addEventListener('click', function(){ tentar(false); });
@@ -333,7 +350,6 @@ function tentar(conf){
 }
 [].forEach.call(document.querySelectorAll('[data-go]'), function(b){ b.addEventListener('click', function(){ show(+b.dataset.go); }); });
 $('redo').addEventListener('click', function(){ show(0); });
-$('bRec').addEventListener('click', function(e){ e.preventDefault(); $('prox').scrollIntoView({behavior: 'smooth', block: 'start'}); });
 
 /* ---- formulário e aviso do lead ---- */
 $('send').addEventListener('click', function(){
