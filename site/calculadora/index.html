@@ -122,6 +122,24 @@ footer .legal{flex-basis:100%;font-size:11px;letter-spacing:.08em;color:var(--mu
 .k.bad{background:#FFF1F1;border-color:#F3C5C5}.k.bad b{color:var(--bad)}
 .kp .k b{white-space:nowrap;font-size:clamp(20px,2.5vw,26px)}
 .nav .btn{text-align:center;min-height:54px;height:auto;padding-top:8px;padding-bottom:8px}
+.tz{border-radius:20px;background:radial-gradient(120% 140% at 80% 0,#16467A,#0B1626 70%);color:#fff;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px rgba(13,47,90,.28)}
+.tz .mono{color:var(--light)}
+.tz h2{color:#fff;font-size:clamp(20px,3vw,26px)}
+.tz h2 em{font-style:normal;color:var(--light)}
+.tzg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tzc{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.tzc.w{grid-column:1/-1;border-color:rgba(108,196,255,.45);background:rgba(108,196,255,.1)}
+.tzc small{font-size:13px;color:#C9D8EA;line-height:1.35}
+.tzc b{font-family:Sora,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;filter:blur(9px);user-select:none;-webkit-user-select:none;pointer-events:none;opacity:.9}
+.tzc.w b{font-size:clamp(34px,7vw,52px);color:#FF8A80}
+.tzp{font-size:15px;color:#DCE8F5}
+.tzb{width:100%;gap:10px;min-height:60px;font-size:17px;background:#fff;color:var(--navy);border-color:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:tzP 2.4s ease-out infinite}
+.tzb:hover{background:#EAF6FD}
+.tzb svg{width:20px;height:20px;flex:0 0 20px}
+@keyframes tzP{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}70%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.tzn{font-size:13px;color:#B9CBE0;text-align:center}
+@media (max-width:640px){.tzc{padding:12px}.tzc b{font-size:18px}.tzc small{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.tzb{animation:none}}
 .quote{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(18px,2.6vw,22px);line-height:1.35;letter-spacing:-.01em;border-left:4px solid var(--blue);padding-left:16px}
 .lock{border:1px dashed var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;background:#FAFCFE}
 .lock ul,.gan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -181,8 +199,21 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <div class="bar-t">Faturamento com a cadeira cheia <span id="pCap"></span></div>
 <div class="bar"><i class="h" id="pBh"></i><i class="c" id="pBc"></i></div>
 <div class="leg"><div><small>Fatura hoje</small><b id="pH"></b></div><div class="c"><small>Vai para o concorrente</small><b id="pC"></b></div></div>
-<div class="lock"><b>No resultado completo:</b><ul><li>quanto a clínica já deixou para o concorrente no período</li><li>quanto isso representa por dia e em tratamentos fechados</li><li>para onde esse número vai em 1 e em 3 anos, se nada mudar</li></ul></div>
-<div class="nav"><button class="back" type="button" data-go="0">Voltar</button><button class="btn" type="button" data-go="2">Ver o resultado completo</button></div>
+<div class="tz">
+<p class="mono">Isso é só um mês</p>
+<h2 id="tzT"></h2>
+<div class="tzg">
+<div class="tzc w"><small id="tzL1"></small><b aria-hidden="true">R$ 0.000.000</b></div>
+<div class="tzc"><small>Quanto isso custa por dia</small><b aria-hidden="true">R$ 0.000</b></div>
+<div class="tzc"><small>Tratamentos fechados a menos por mês</small><b aria-hidden="true">≈ 00</b></div>
+<div class="tzc"><small>Se nada mudar, em 1 ano</small><b aria-hidden="true">R$ 0.000.000</b></div>
+<div class="tzc"><small>Se nada mudar, em 3 anos</small><b aria-hidden="true">R$ 0.000.000</b></div>
+</div>
+<p class="tzp">E, no final, o caminho para recuperar esse dinheiro com as cadeiras que você já tem.</p>
+<button class="btn tzb" type="button" data-go="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>Liberar meu resultado completo</button>
+<p class="tzn">Gratuito. Leva menos de um minuto.</p>
+</div>
+<div class="nav"><button class="back" type="button" data-go="0">Voltar</button></div>
 </section>
 
 <section class="step" data-s="2" hidden>
@@ -267,7 +298,7 @@ function calcular(){
 }
 function barra(p){ $(p+'Cap').textContent = brl(R.capacidade) + ' por mês'; $(p+'H').textContent = brl(R.faturamento) + ' · ' + R.pct_hoje + '%'; $(p+'C').textContent = brl(R.perda_mes) + ' · ' + R.pct_conc + '%';
   $(p+'Bh').style.width = '0'; $(p+'Bc').style.width = '0'; setTimeout(function(){ $(p+'Bh').style.width = R.pct_hoje + '%'; $(p+'Bc').style.width = R.pct_conc + '%'; }, 150); }
-function parcial(){ $('pMes').textContent = brl(R.perda_mes); barra('p'); show(1); }
+function parcial(){ $('pMes').textContent = brl(R.perda_mes); var m = R.meses + ' meses'; $('tzT').innerHTML = 'Você está nessa situação há <em>' + m + '</em>. Veja o tamanho real da conta.'; $('tzL1').textContent = 'Total que já foi para o concorrente em ' + m; barra('p'); show(1); }
 function classificar(){
   var f = R.faturamento;
   if (!CAPTURA) return { c: f < 80000 ? 'fora' : 'intermediario', falta: '' };
