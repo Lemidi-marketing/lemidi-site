@@ -284,7 +284,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 (function(){
 'use strict';
 /* ===== CONFIGURAÇÃO ===== */
-var CAPTURA_NO_AR = false; /* true só depois de o aviso da Secretária estar funcionando e testado */
+var CAPTURA_NO_AR = true; /* ligado em 29/12 depois de o aviso da Secretária ser testado */
 var LEAD_URL = 'https://lemidi-secretaria.netlify.app/.netlify/functions/lead-calculadora';
 var qs = location.search, CAPTURA = CAPTURA_NO_AR || (location.hostname !== 'lemidi.com.br' && !/[?&]captura=0/.test(qs));
 var UF = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
