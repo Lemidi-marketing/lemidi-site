@@ -1,0 +1,15 @@
+/* Marca Lemidi 2026: Plus Jakarta Sans, azul-noite #0B1526, azul #1769FF, papel #F6F5F1 */
+h1,h2,.disp{font-weight:800!important;letter-spacing:-.03em}
+h3,h4{font-weight:700}
+.mono{font-weight:500;letter-spacing:.08em}
+.btn{font-weight:600}
+.logo img,.flogo img,.note img{height:30px;width:auto}
+/* padrão H: faixa com elementos acesos no alto do fecho das páginas; tom sobre tom atrás do logotipo */
+[data-marca="noite"] footer{background:url(/assets/img/padrao-h-noite-26b.svg) 50% 100%/131px auto repeat-x}
+[data-marca="noite"] footer:has(h2){background:url(/assets/img/padrao-h-faixa-26b.svg) 0 0/840px auto repeat-x;padding-top:calc(175px + 9vh)}
+/* padrão I: módulo gigante nas aberturas sem animação */
+.bhero{background:url(/assets/img/padrao-i-dir-26b.svg) 100% 100%/640px auto no-repeat}
+.ah-dark,#menu .mbody{background:url(/assets/img/padrao-i-tom-26b.svg) 100% 50%/auto 100% no-repeat}
+@media (max-width:720px){.logo img,.flogo img,.note img{height:26px}.bhero{background-image:url(/assets/img/padrao-i-tom-26b.svg)}[data-marca="noite"] footer:has(h2){background-size:630px auto;padding-top:calc(131px + 7vh)}}
+.lt{--blue:#1769FF;--light:#1769FF}
+.cv span,.post .ph span{text-shadow:0 1px 12px rgba(11,21,38,.9)}
